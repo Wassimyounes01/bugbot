@@ -1,0 +1,27 @@
+{
+  "name": "bugbot",
+  "version": "1.0.0",
+  "description": "Two-stage code review for diffs — a finder proposes bugs, an adversarial refuter kills the false positives, and only survivors reach you.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node examples/demo.cjs >/dev/null && echo ok",
+    "check": "node --check lib/bugbot.cjs && node --check lib/model.cjs && node --check examples/demo.cjs && node --check examples/model-adapter.cjs && echo ok"
+  },
+  "keywords": [
+    "code-review",
+    "llm",
+    "diff",
+    "static-analysis",
+    "adversarial",
+    "false-positives",
+    "ci",
+    "pre-commit",
+    "zero-dependencies"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
