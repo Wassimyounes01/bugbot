@@ -20,6 +20,18 @@ The offline demo changes how a program handles missing records. A scripted revie
 
 The demo uses predetermined responses. Real reviews require a configured model, and a human should verify both retained and dismissed findings.
 
+## Turn a boundary mistake into a useful review comment
+
+A chat review of a changed comparison can warn vaguely about edge cases. The developer still needs an input that shows whether the change actually breaks the stated rule.
+
+**Worked example** — Give the reviewer a diff changing `count <= 8` to `count < 8` and explain that a table seats up to eight guests. Ask the finder to identify the file and the rejected party of eight. Have the second pass check the exact changed line against that rule. A confirmed finding should appear with the failure scenario. Try parties of seven, eight and nine in the real code.
+
+**What you gain** — The developer receives a reproducible case and two neighboring inputs for a focused test. Inspect dismissed findings for mistakes too.
+
+**When to keep it simple** — For one comparison, a direct test may be quicker. An empty review is no guarantee that every bug was caught.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
