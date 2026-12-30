@@ -6,10 +6,29 @@
 
 <h1 align="center">🐛 Bugbot</h1>
 
+Give a code change a second review before sending a list of concerns to a teammate. One pass proposes issues and a second checks whether the changed lines support each claim.
+
+## Which review comments are worth sending?
+
+The offline demo changes how a program handles missing records. A scripted reviewer proposes two concerns. The second pass dismisses one and keeps the case where an empty lookup leads to the wrong error. The report includes a scenario and a suggested correction.
+
+- **Prepare a pull request** — Read the surviving scenarios before asking for review. Turn each reproducible case into a focused regression test.
+- **Check review quality** — Compare the dismissed concerns with the reasons given. A disputed dismissal is a useful place to ask a human reviewer for a closer look.
+
+> [!TIP]
+> Run `node examples/demo.cjs` to see one retained finding and one dismissal. Read [the scripted answers](examples/_demo-model.cjs) alongside the sample change.
+
+The demo uses predetermined responses. Real reviews require a configured model, and a human should verify both retained and dismissed findings.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Two-stage code review for diffs — a finder proposes bugs, an adversarial refuter kills the false positives, and only survivors reach you.</b><br>
   <sub>Bugbot reviews unified diffs, not whole repos. A FINDER model traces data flow and error paths across the changed hunks and proposes candidate findings under strict noise rules (no style, no nits — only logic bugs, leaks, races, broken error handling, security, and contract breaks). Every candidate then faces a REFUTER: a second adversarial pass whose default verdict is KILL and which must fail to disprove a finding before it surfaces. Findings arrive as structured JSON — file, line, severity, failure scenario, suggested fix — and the CLI exits nonzero only on confirmed criticals, so it drops straight into CI. Models are one-function adapters; a built-in echo model runs the whole pipeline with no API key.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-E0654C" alt="MIT">
